@@ -1,0 +1,36 @@
+{
+  "server": {
+    "host": "0.0.0.0",
+    "port": 5000,
+    "debug": true
+  },
+  "esp32": {
+    "enabled": true,
+    "port": "COM17",
+    "baudrate": 115200
+  },
+  "database": {
+    "type": "sqlite",
+    "path": "database/ev_fleet.db"
+  },
+  "aggregator": {
+    "num_chargers": 3,
+    "max_total_power": 150,
+    "update_interval": 8,
+    "optimization_method": "GNN_DRL"
+  },
+  "ai_model": {
+    "gnn_hidden_dim": 64,
+    "gnn_layers": 3,
+    "drl_state_dim": 12,
+    "drl_action_dim": 3,
+    "learning_rate": 0.001,
+    "discount_factor": 0.99
+  },
+  "charging": {
+    "min_power": 3.3,
+    "max_power": 50,
+    "v2g_enabled": true,
+    "v2g_min_soc": 50
+  }
+}

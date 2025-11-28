@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EV Charging SCADA Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-left">
+                <h1>⚡ EV Charging SCADA System</h1>
+                <p class="subtitle">Hierarchical Control with GNN + DRL Optimization</p>
+            </div>
+            <div class="header-right">
+                <div class="status-indicator">
+                    <span class="status-dot" id="systemStatus"></span>
+                    <span id="statusText">Connecting...</span>
+                </div>
+                <div class="timestamp" id="timestamp"></div>
+            </div>
+        </header>
+
+        <div class="main-grid">
+            <div class="panel charger-panel">
+                <h2>🔌 Charger Status</h2>
+                <div class="charger-cards" id="chargerCards"></div>
+                <div class="esp32-status">
+                    <h3>ESP32 Hardware Status</h3>
+                    <div class="led-display">
+                        <div class="led-item"><div class="led led-1" id="led0"></div><span>Charger 1</span></div>
+                        <div class="led-item"><div class="led led-2" id="led1"></div><span>Charger 2</span></div>
+                        <div class="led-item"><div class="led led-3" id="led2"></div><span>Charger 3</span></div>
+                    </div>
+                    <div class="esp32-info" id="esp32Info"></div>
+                </div>
+            </div>
+
+            <div class="panel charts-panel">
+                <h2>📊 Power Flow & Analytics</h2>
+                <div class="chart-container"><h3>Real-time Power Distribution</h3><canvas id="powerChart"></canvas></div>
+                <div class="chart-container"><h3>SoC Evolution</h3><canvas id="socChart"></canvas></div>
+                <div class="power-summary">
+                    <div class="summary-item"><span class="summary-label">Total Power</span><span class="summary-value" id="totalPower">0 kW</span></div>
+                    <div class="summary-item"><span class="summary-label">Charging</span><span class="summary-value" id="chargingPower">0 kW</span></div>
+                    <div class="summary-item"><span class="summary-label">V2G</span><span class="summary-value" id="v2gPower">0 kW</span></div>
+                </div>
+            </div>
+
+            <div class="panel ai-panel">
+                <h2>🤖 AI Optimization</h2>
+                <div class="ai-metrics" id="aiMetrics">
+                    <div class="metric-item"><span class="metric-label">Algorithm</span><span class="metric-value">GNN + DRL</span></div>
+                    <div class="metric-item"><span class="metric-label">Avg Reward</span><span class="metric-value" id="avgReward">0.00</span></div>
+                    <div class="metric-item"><span class="metric-label">Episodes</span><span class="metric-value" id="totalEpisodes">0</span></div>
+                    <div class="metric-item"><span class="metric-label">Buffer Size</span><span class="metric-value" id="bufferSize">0</span></div>
+                </div>
+                <h3>📡 Protocol Messages</h3>
+                <div class="protocol-tabs">
+                    <button class="tab-btn active" onclick="switchTab('ocpp')">OCPP 2.0.1</button>
+                    <button class="tab-btn" onclick="switchTab('iso15118')">ISO 15118</button>
+                </div>
+                <div class="protocol-messages" id="protocolMessages"><div class="message-list" id="messageList"></div></div>
+            </div>
+
+            <div class="panel alarms-panel">
+                <h2>⚠️ Alarms & Events</h2>
+                <div class="alarms-list" id="alarmsList">
+                    <div class="alarm-item info"><span class="alarm-time">[00:00:00]</span><span class="alarm-text">System initialized</span></div>
+                </div>
+            </div>
+
+            <div class="panel ev-panel">
+                <h2>🚗 EV Fleet Status</h2>
+                <div class="ev-table" id="evTable">
+                    <table>
+                        <thead><tr><th>Vehicle ID</th><th>SoC</th><th>Target</th><th>Departure</th><th>Status</th></tr></thead>
+                        <tbody id="evTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/websocket_client.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
